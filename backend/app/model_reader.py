@@ -16,7 +16,7 @@ import re
 
 import httpx
 
-from .extract import HOURS_WEEK, MONEY_RANGE, NO_FEE
+from .extract import HOURS_WEEK, MONEY_RANGE, NO_FEE, weekly_hours
 from .models import Fact
 
 # Both providers accept the same request format, so one function serves both.
@@ -101,7 +101,7 @@ def add_missing_facts(rule_facts: list[Fact], suggested: list[Fact]) -> list[Fac
         elif fact.field == "hours" and not found & {"hours_week", "hours_day", "hours_unclear"}:
             week = HOURS_WEEK.search(fact.quote)
             field = "hours_week" if week else "hours_unclear"
-            facts.append(fact.model_copy(update={"field": field, "value": (week.group(1) or week.group(2)) if week else fact.value}))
+            facts.append(fact.model_copy(update={"field": field, "value": weekly_hours(week) if week else fact.value}))
         elif fact.field in {"company", "length", "place"} and fact.field not in found:
             facts.append(fact)
     return facts
