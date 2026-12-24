@@ -42,7 +42,7 @@ def check_cost(facts: list[Fact]) -> Answer:
     if unclear:
         return Answer(
             **answer, code="possible_fee", label="Possible fee", level="ask",
-            explanation="This line may mean that the student pays, but it is not clear.",
+            explanation="The listing mentions money or a paid item, but it is not clear who pays.",
             advice="Ask who pays before you accept.",
             ask_company="Does the intern have to pay for anything, including training or a certificate?",
             evidence=unclear + no_fee,
