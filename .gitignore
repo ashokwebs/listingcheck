@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+# Never commit keys
+.env
