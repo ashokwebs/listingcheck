@@ -1,6 +1,6 @@
 {
   "notice": "Every listing here is made up for testing. The company names are invented and the websites use the reserved .example ending, so they cannot belong to anyone. Any likeness to a real company is an accident.",
-  "about": "A fourth set, written and labelled after the last change to the patterns. The patterns were not changed after running it, so its score describes this version.",
+  "about": "A fourth set, written and labelled before its first run, which is recorded in docs/PROGRESS.md. Three wrong readings were corrected after that run (listings 302, 303 and 317).",
   "how_to_read_expected": {
     "cost": "fee_found | possible_fee | says_no_fee | not_stated",
     "company": "conflict | free_email_only | name_differs | match | not_enough | not_stated",

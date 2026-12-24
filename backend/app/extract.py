@@ -39,8 +39,10 @@ def split_lines(text: str) -> list[str]:
 
 # ------------------------------------------------------------------------ cost
 
-MONEY = r"(?:(?:rs\.?|inr|₹)\s*\d[\d,]*k?|\d[\d,]*\s*(?:rupees|rs\b|inr\b|/-))"
-MONEY_RANGE = MONEY + r"(?:\s*(?:-|–|to)\s*(?:rs\.?|inr|₹)?\s*\d[\d,]*k?)?"
+# Amounts have a length limit so that a very long number cannot slow the app down.
+NUMBER = r"\d[\d,]{0,11}"
+MONEY = rf"(?:(?:rs\.?|inr|₹)\s*{NUMBER}k?|\b{NUMBER}\s*(?:rupees|rs\b|inr\b|/-))"
+MONEY_RANGE = MONEY + rf"(?:\s*(?:-|–|to)\s*(?:rs\.?|inr|₹)?\s*{NUMBER}k?)?"
 
 # Phrases that say there is no fee. They are removed before looking for a fee,
 # so "No registration fee, only a deposit of Rs 999" is still caught.
@@ -71,11 +73,12 @@ PRICE_LABEL = re.compile(  # "Registration : Rs 199"
 STUDENT_PAYS = re.compile(
     rf"\b(?:pay|transfer|send|remit|deposit|invest|buy|purchase|book)\b.{{0,60}}?{MONEY}"
     rf"|\b(?:(?:make|complete|submit)\s+(?:the\s+|a\s+)?payment|contribution|charge|token)\s+of\s+{MONEY}"
-    rf"|\b(?:subscription|membership)\b.{{0,20}}?{MONEY}",
+    rf"|\b(?:subscription|membership)\b.{{0,20}}?{MONEY}"
+    rf"|\b(?:students|interns|candidates)\s+(?:are|will\s+be)\s+charged\b.{{0,20}}?{MONEY}",
     I,
 )
 COMPANY_COVERS = re.compile(r"\b(?:we|company|employer)\s+(?:will\s+)?(?:reimburse|cover|bear)\b", I)
-COMPANY_PAYS = re.compile(r"\b(?:we|company|employer)\s+(?:will\s+|also\s+)?(?:pay|provide|give|offer)\b", I)
+COMPANY_PAYS = re.compile(r"\b(?:we|company|employer)(?:'ll|’ll)?\s+(?:will\s+|also\s+|can\s+)?(?:pay|provide|give|offer)\b", I)
 ITEM_FOR_SALE = re.compile(
     rf"\b(?:certificate|training|course|kit|portal|access|lor)\b.{{0,60}}?\b(?:for|at|costs?)\s+(?:only\s+|just\s+)?{MONEY}", I
 )
@@ -170,7 +173,7 @@ def find_pay(line: str) -> list[Fact]:
 # ------------------------------------------------------------------------ time
 
 NUMBER_WORDS = {"ten": "10", "twelve": "12", "fifteen": "15", "twenty": "20", "thirty": "30", "forty": "40"}
-COUNT = rf"((?:\d{{1,3}}|{'|'.join(NUMBER_WORDS)})(?:\s*(?:-|–|to)\s*\d{{1,3}})?)"
+COUNT = rf"((?:\d{{1,3}}|{'|'.join(NUMBER_WORDS)})(?:\s*(?:-|–|to|and)\s*\d{{1,3}})?)"
 HOURS = rf"\b{COUNT}\s*\+?\s*(?:or\s+more\s+)?(?:hours?|hrs?)"
 HOURS_WEEK = re.compile(
     rf"{HOURS}\s*(?:/|per|a|each|every|in\s+a)?\s*(?:weekly|week|wk)\b"
