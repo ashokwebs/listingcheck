@@ -16,7 +16,7 @@
 body {
   background: var(--desk);
   color: var(--ink);
-  font: 400 1.0625rem/1.5 "Atkinson Hyperlegible", sans-serif;
+  font: 400 1.0625rem/1.5 "Mukta", sans-serif;
 }
 
 .page { max-width: 1120px; margin: 0 auto; padding: 0 20px; }

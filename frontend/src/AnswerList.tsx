@@ -1,8 +1,12 @@
 import { useState } from "react";
 import type { Answer } from "./api";
+import { levelOfLine } from "./marks";
 
 function AnswerItem({ answer }: { answer: Answer }) {
-  const quotes = [...new Set(answer.evidence.map((item) => item.quote))];
+  // One line can support two facts, so show each line once.
+  const lines = answer.evidence.filter(
+    (line, index, all) => all.findIndex((other) => other.start === line.start) === index,
+  );
   return (
     <li className="answer">
       <div className="answer-top">
@@ -10,8 +14,8 @@ function AnswerItem({ answer }: { answer: Answer }) {
         <span className={`result ${answer.level}`}>{answer.label}</span>
       </div>
       <p>{answer.explanation}</p>
-      {quotes.map((quote) => (
-        <blockquote key={quote} className={answer.level}>{quote}</blockquote>
+      {lines.map((line) => (
+        <blockquote key={line.start} className={levelOfLine(answer, line)}>{line.quote}</blockquote>
       ))}
       {answer.details.length > 0 && (
         <dl>

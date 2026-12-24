@@ -2,7 +2,7 @@
 
 export type Level = "warn" | "ask" | "clear";
 
-export type Evidence = { quote: string; start: number; end: number; source: "rule" | "model" };
+export type Evidence = { field: string; quote: string; start: number; end: number; source: "rule" | "model" };
 
 export type Answer = {
   question: string;

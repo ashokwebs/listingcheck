@@ -9,7 +9,7 @@
     "test": "node --test src/marks.test.ts"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

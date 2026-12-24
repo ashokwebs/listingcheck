@@ -1,13 +1,23 @@
 // Cuts the listing into plain and highlighted pieces.
-import type { Answer, Level } from "./api";
+import type { Answer, Evidence, Level } from "./api";
 
 export type Piece = { text: string; level: Level | null; titles: string[] };
 
 const STRENGTH: Record<Level, number> = { clear: 0, ask: 1, warn: 2 };
 
+// A "no fee" line next to a fee is a question. It does not ask for money itself.
+export function levelOfLine(answer: Answer, line: Evidence): Level {
+  return answer.level === "warn" && line.field === "no_fee" ? "ask" : answer.level;
+}
+
 export function splitIntoPieces(listing: string, answers: Answer[]): Piece[] {
   const marks = answers.flatMap((answer) =>
-    answer.evidence.map(({ start, end }) => ({ start, end, level: answer.level, title: answer.title })),
+    answer.evidence.map((line) => ({
+      start: line.start,
+      end: line.end,
+      level: levelOfLine(answer, line),
+      title: answer.title,
+    })),
   );
   // Python counts whole characters. Array.from does the same, so emoji do not shift the marks.
   const characters = Array.from(listing);

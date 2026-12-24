@@ -7,6 +7,7 @@ import MarkedListing from "./MarkedListing";
 export default function App() {
   const [status, setStatus] = useState<Status | null>(null);
   const [result, setResult] = useState<CheckResult | null>(null);
+  const [checkCount, setCheckCount] = useState(0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const resultRef = useRef<HTMLElement>(null);
@@ -24,6 +25,7 @@ export default function App() {
     setError("");
     try {
       setResult(await checkListing(text, freeHours));
+      setCheckCount((count) => count + 1);
     } catch (problem) {
       setResult(null);
       setError((problem as Error).message);
@@ -52,7 +54,7 @@ export default function App() {
               <p className="error">Not enough information. This text does not answer any of the four questions.</p>
             )}
             <div className="columns">
-              <AnswerList answers={result.answers} />
+              <AnswerList key={checkCount} answers={result.answers} />
               <MarkedListing listing={result.listing} answers={result.answers} />
             </div>
             <p className="note">
