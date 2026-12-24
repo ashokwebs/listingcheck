@@ -1,0 +1,252 @@
+{
+  "notice": "Every listing here is made up for testing. The company names are invented and the websites use the reserved .example ending, so they cannot belong to anyone. Any likeness to a real company is an accident.",
+  "about": "A fourth set, written and labelled after the last change to the patterns. The patterns were not changed after running it, so its score describes this version.",
+  "how_to_read_expected": {
+    "cost": "fee_found | possible_fee | says_no_fee | not_stated",
+    "company": "conflict | free_email_only | name_differs | match | not_enough | not_stated",
+    "pay": "amount | not_fixed | unpaid | conflict | not_stated",
+    "time": "fits | may_not_fit | does_not_fit | hours_given | not_enough | not_stated"
+  },
+  "listings": [
+    {
+      "id": 301,
+      "title": "Mentorship add-on",
+      "free_hours": 20,
+      "text": "Company: Copper Narwhal Learning\nIntern with us for 6 weeks, fully online.\nMentorship is available at an extra 799 rupees.\nStipend: Rs 2,000 per month\n10 hours a week\nWebsite: coppernarwhal.example\nEmail: hi@coppernarwhal.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 302,
+      "title": "Clean, informal",
+      "free_hours": 20,
+      "text": "Looking for a junior designer to intern at Biscuit Glacier. 12 hours a week, remote. We'll pay you Rs 6,500 per month for 3 months. Nothing to pay from your side. Portfolio to art@biscuitglacier.example (biscuitglacier.example).",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 303,
+      "title": "Fee per month",
+      "free_hours": 20,
+      "text": "Company: Rosy Anteater Institute\nInternship cum training, 3 months, Hyderabad\nStudents are charged Rs 2,000 every month for lab access.\nNo stipend\n4 hours a day, 5 days a week\nWebsite: rosyanteater.example\nEmail: office@rosyanteater.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "unpaid",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 304,
+      "title": "Payment by QR code",
+      "free_hours": 20,
+      "text": "Hi, this is HR from Dapper Cactus. Your profile is shortlisted for the internship. Scan the QR and pay the amount to block your seat. Stipend will be 15k monthly. Work is 3 hours daily from home.",
+      "expected": {
+        "cost": "fee_found",
+        "company": "not_enough",
+        "pay": "amount",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 305,
+      "title": "Company background with money",
+      "free_hours": 20,
+      "text": "Company: Misty Harpoon\nWe raised Rs 2 crore last year and are growing.\nRole: Data Intern\nStipend: Rs 12,000 per month\n20 hours a week, remote, 3 months\nNo application fee.\nWebsite: mistyharpoon.example\nEmail: jobs@mistyharpoon.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 306,
+      "title": "Stipend per week",
+      "free_hours": 30,
+      "text": "Company: Jade Trombone\nRole: Video Intern\nStipend: Rs 2,000 a week\n25 hrs per week, on-site, Vizag\n8 weeks\nWebsite: jadetrombone.example\nEmail: video@jadetrombone.example\nWe don't take any fee from interns.",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 307,
+      "title": "Hours with a minimum only",
+      "free_hours": 15,
+      "text": "Company: Sunlit Badger Labs\nRole: ML Intern\nMinimum 25 hours per week\nStipend: Rs 18,000 per month\nRemote, 6 months\nWebsite: sunlitbadger.example\nEmail: ml@sunlitbadger.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "amount",
+        "time": "does_not_fit"
+      }
+    },
+    {
+      "id": 308,
+      "title": "Uniform cost",
+      "free_hours": 40,
+      "text": "Company: Tidy Volcano Hotels\nRole: Front Office Intern\nUniform cost of Rs 1,500 to be borne by the intern.\nStipend: Rs 7,000 per month\n40 hours a week, Tirupati, 6 months\nWebsite: tidyvolcano.example\nEmail: hr@tidyvolcano.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 309,
+      "title": "Pay hidden behind a phrase",
+      "free_hours": 20,
+      "text": "Company: Lucky Isotope\nRole: Web Intern\nBest in industry pay\n15 hours a week, remote, 2 months\nWebsite: luckyisotope.example\nEmail: web@luckyisotope.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "not_stated",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 310,
+      "title": "Prize money",
+      "free_hours": 20,
+      "text": "Company: Frosted Lobster Games\nRole: Game Testing Intern\nStipend: Rs 5,000 per month\nThe best tester wins Rs 10,000 at the end.\n12 hours a week, remote, 2 months\nIt is free to apply.\nWebsite: frostedlobster.example\nEmail: play@frostedlobster.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 311,
+      "title": "Website looks like another name",
+      "free_hours": 20,
+      "text": "Company: Windy Papyrus Solutions\nApply: https://top-internships-portal.example\nStipend: Rs 6,000 per month\n10 hours a week, online, 1 month\nCertificate fee: Rs 250",
+      "expected": {
+        "cost": "fee_found",
+        "company": "name_differs",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 312,
+      "title": "Everything missing but the name",
+      "free_hours": 20,
+      "text": "Plucky Walrus Pvt Ltd is hiring interns in all domains. Limited seats. Apply soon.",
+      "expected": {
+        "cost": "not_stated",
+        "company": "not_enough",
+        "pay": "not_stated",
+        "time": "not_stated"
+      }
+    },
+    {
+      "id": 313,
+      "title": "Travel allowance only",
+      "free_hours": 30,
+      "text": "Company: Glass Buffalo Trust\nRole: Teaching Intern\nNo stipend, but bus fare of Rs 50 a day is given to you.\n10 hours a week, Guntur, 3 months\nWebsite: glassbuffalo.example\nEmail: teach@glassbuffalo.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "unpaid",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 314,
+      "title": "Fee with GST",
+      "free_hours": 20,
+      "text": "Company: Neon Tortoise Skills\n8 week AI internship program, live classes, 6 hours a week\nEnroll now @ Rs 1,499 + GST\nStipend for top 10 students\nWebsite: neontortoise.example\nEmail: neontortoise.madeup.example@gmail.com",
+      "expected": {
+        "cost": "fee_found",
+        "company": "conflict",
+        "pay": "not_stated",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 315,
+      "title": "Different email domain",
+      "free_hours": 20,
+      "text": "Company: Humble Zeppelin\nWebsite: humblezeppelin.example\nEmail: recruit@talent-desk.example\nStipend: Rs 9,000 per month\n20 hours a week, hybrid, Pune, 4 months\nNo payment is required at any stage.",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "conflict",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 316,
+      "title": "Night shift",
+      "free_hours": 20,
+      "text": "Company: Salty Compass\nRole: Support Intern\nShift 9 pm to 1 am, five days a week\nStipend: Rs 10,000 per month\nWork from home, 3 months\nWebsite: saltycompass.example\nEmail: hr@saltycompass.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "amount",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 317,
+      "title": "Wide range of hours",
+      "free_hours": 10,
+      "text": "Company: Loud Origami\nRole: Podcast Intern\nTime: between 8 and 14 hours a week\nStipend: Rs 4,000 per month\nRemote, 2 months\nThere are no fees.\nWebsite: loudorigami.example\nEmail: pod@loudorigami.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "may_not_fit"
+      }
+    },
+    {
+      "id": 318,
+      "title": "Background check charge",
+      "free_hours": 35,
+      "text": "Company: Polite Meteor Services\nRole: Admin Intern\nA background check charge of Rs 600 applies to all selected candidates.\nStipend: Rs 8,000 per month\n30 hours a week, Kakinada, 3 months\nWebsite: politemeteor.example\nEmail: admin@politemeteor.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 319,
+      "title": "Clean table style",
+      "free_hours": 25,
+      "text": "Organisation: Quiet Mandolin LLP\nPosition: Legal Research Intern\nRemuneration: INR 9000 per month\nWeekly hours: 20\nMode: Remote\nDuration: 3 months\nApplication fee: Nil\nWebsite: quietmandolin.example\nEmail: office@quietmandolin.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 320,
+      "title": "Pay after a trial",
+      "free_hours": 20,
+      "text": "Company: Brisk Pumpkin Media\nRole: Copy Intern\nStipend Rs 3,000 per month, given only if you finish all targets.\n10 hours a week, remote, 2 months\nWebsite: briskpumpkin.example\nEmail: copy@briskpumpkin.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "not_fixed",
+        "time": "fits"
+      }
+    }
+  ]
+}
