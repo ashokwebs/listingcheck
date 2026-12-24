@@ -1,7 +1,8 @@
 """Run all the made-up test listings and compare with the expected answers.
 
     python evaluate.py                   the first 40 listings
-    python evaluate.py second_set.json   the second set
+    python evaluate.py second_set.json   the second set, 20 listings
+    python evaluate.py third_set.json    the third set, 20 listings
 """
 
 import json

@@ -1,0 +1,252 @@
+{
+  "notice": "Every listing here is made up for testing. The company names are invented and the websites use the reserved .example ending, so they cannot belong to anyone. Any likeness to a real company is an accident.",
+  "about": "A third set, written and labelled after the patterns were corrected using the second set. The first run on it is recorded in docs/PROGRESS.md.",
+  "how_to_read_expected": {
+    "cost": "fee_found | possible_fee | says_no_fee | not_stated",
+    "company": "conflict | free_email_only | name_differs | match | not_enough | not_stated",
+    "pay": "amount | not_fixed | unpaid | conflict | not_stated",
+    "time": "fits | may_not_fit | does_not_fit | hours_given | not_enough | not_stated"
+  },
+  "listings": [
+    {
+      "id": 201,
+      "title": "Fee called a slot booking",
+      "free_hours": 20,
+      "text": "Internship Drive 2027 by Quartz Lemur Technologies\nWeb / App / AI domains\nBook your slot with just Rs 99\nCertificate + LOR + stipend based on tasks\n1 month, work from home\nwww.quartzlemur.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "not_stated",
+        "time": "not_stated"
+      }
+    },
+    {
+      "id": 202,
+      "title": "Plain honest listing",
+      "free_hours": 25,
+      "text": "Company: Nutmeg Skylark\nWe need a backend intern who knows some SQL.\nYou get Rs 9,500 every month.\nPlan for 20 hours every week.\nThe role is remote and runs for 5 months.\nWe charge nothing to interns.\nnutmegskylark.example / talk@nutmegskylark.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 203,
+      "title": "Software to be bought",
+      "free_hours": 20,
+      "text": "Company: Bronze Teapot Designs\nInterns are required to purchase our design toolkit at a student price of Rs 650.\nStipend Rs 4,000 monthly\n15 hours weekly, online, 2 months\nWebsite: bronzeteapot.example\nEmail: hr@bronzeteapot.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 204,
+      "title": "Fee deducted from stipend",
+      "free_hours": 20,
+      "text": "Company: Ivory Scooter Labs\nRole: Testing Intern\nStipend: Rs 8,000 per month. Rs 1,000 will be deducted from the first stipend as training cost.\n20 hours a week, remote, 3 months\nWebsite: ivoryscooter.example\nEmail: qa@ivoryscooter.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 205,
+      "title": "Weekend work",
+      "free_hours": 12,
+      "text": "Employer: Peach Submarine Events\nEvent interns needed on Saturdays and Sundays, 5 hours each day.\nPay: Rs 500 per day\nVenue: Vijayawada\nMessage us on WhatsApp https://wa.me/000000",
+      "expected": {
+        "cost": "not_stated",
+        "company": "not_enough",
+        "pay": "amount",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 206,
+      "title": "Payment details in capitals",
+      "free_hours": 20,
+      "text": "CONGRATULATIONS\nYOU ARE SELECTED FOR DATA ENTRY INTERNSHIP AT GOLDEN WALRUS SERVICES\nPAY RS 1200 AS REGISTRATION CHARGE TO CONFIRM\nSTIPEND RS 25000 PER MONTH\nWORK 2 HOURS DAILY FROM HOME\nEMAIL GOLDENWALRUS.MADEUP.EXAMPLE@GMAIL.COM",
+      "expected": {
+        "cost": "fee_found",
+        "company": "free_email_only",
+        "pay": "amount",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 207,
+      "title": "Research lab, no pay",
+      "free_hours": 10,
+      "text": "The Mint Flamingo Lab takes two student interns each term.\nThis position does not come with a stipend.\nStudents usually spend 6-8 hours per week on experiments.\nNo money is collected from students.\nMore: https://mintflamingo.example/students",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "unpaid",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 208,
+      "title": "Refundable amount without the word fee",
+      "free_hours": 20,
+      "text": "Company: Lemon Anvil Pvt Ltd\nPosition: Telecalling Intern\nA token of Rs 300 has to be submitted at joining, refunded after 30 days.\nSalary: 10,000 per month\n6 hours a day, 6 days a week, Nellore office\nWebsite: lemonanvil.example\nEmail: jobs@lemonanvil.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "does_not_fit"
+      }
+    },
+    {
+      "id": 209,
+      "title": "Course seller with fee on the website",
+      "free_hours": 20,
+      "text": "Company: Scarlet Hedgehog School\nInternship included with our Data Analytics course. See the fee structure on our website.\nStipend: Not applicable\n5 hours a week, online, 3 months\nWebsite: scarlethedgehog.example\nEmail: info@scarlethedgehog.example",
+      "expected": {
+        "cost": "possible_fee",
+        "company": "match",
+        "pay": "unpaid",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 210,
+      "title": "Company with a different trading name",
+      "free_hours": 20,
+      "text": "Company: Grey Accordion Private Limited (brand name: Zappyloaf)\nRole: Product Intern\nStipend: Rs 15,000 per month\n20 hours a week, hybrid, Chennai, 6 months\nWebsite: zappyloaf.example\nEmail: hr@zappyloaf.example\nApplying is free.",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "name_differs",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 211,
+      "title": "Hours with a clear maximum",
+      "free_hours": 15,
+      "text": "Company: Ruby Cartwheel\nRole: Editorial Intern\nTime commitment will not exceed 12 hours a week.\nStipend: Rs 3,500 per month\nRemote, 2 months\nWebsite: rubycartwheel.example\nEmail: edit@rubycartwheel.example\nInterns never have to pay us.",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 212,
+      "title": "Payments team",
+      "free_hours": 20,
+      "text": "Company: Onyx Pelican Pay\nRole: Payments Engineering Intern\nHelp us build UPI flows that let shops collect a payment of Rs 1 for testing.\nStipend: Rs 20,000 per month\n20 hours a week, Bengaluru, 6 months\nWebsite: onyxpelican.example\nEmail: jobs@onyxpelican.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 213,
+      "title": "Stipend depends on work",
+      "free_hours": 20,
+      "text": "Company: Maroon Gazebo\nRole: Reels Editor Intern\nStipend: Rs 1,000 to Rs 5,000 depending on the work done\n10 hours a week, remote, 2 months\nWebsite: maroongazebo.example\nEmail: hello@maroongazebo.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "not_fixed",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 214,
+      "title": "Hours on two lines",
+      "free_hours": 25,
+      "text": "Company: Cyan Rickshaw\nRole: GIS Intern\nDaily: 4 hours\nDays: 5 per week\nStipend: INR 7,000 per month\nWork from home, 4 months\nWebsite: cyanrickshaw.example\nEmail: maps@cyanrickshaw.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 215,
+      "title": "Tuition style wording",
+      "free_hours": 20,
+      "text": "Winter Internship Batch 3, Umber Lighthouse Edutech\nTuition: INR 3,500 (EMI available)\nPlacement support and certificate\nNo stipend during training\n6 weeks, online, 2 hours a day\nWebsite: umberlighthouse.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "unpaid",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 216,
+      "title": "Bond with a penalty",
+      "free_hours": 40,
+      "text": "Company: Violet Forklift Systems\nRole: Support Intern\nInterns who leave early must pay a penalty of Rs 10,000.\nStipend: Rs 12,000 per month\n40 hours a week, Hyderabad, 6 months\nWebsite: violetforklift.example\nEmail: hr@violetforklift.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 217,
+      "title": "Email hidden from readers",
+      "free_hours": 20,
+      "text": "Company: Azure Bagpipe\nRole: Writer Intern\nStipend: Rs 2,500 per month\n8 hours a week, remote, 2 months\nNo fee.\nWebsite: azurebagpipe.example\nEmail: azurebagpipe [dot] madeup [at] gmail [dot] com",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "conflict",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 218,
+      "title": "Full details, on-site",
+      "free_hours": 45,
+      "text": "Fuchsia Tractor Works LLP is recruiting mechanical design interns for its Guntur plant.\nStipend: Rs. 11,000 per month plus free lunch\nShift: 8 hours a day, 5 days a week\nPeriod: 2 months\nCandidates are not charged any fee.\nApply: careers@fuchsiatractor.example (www.fuchsiatractor.example)",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 219,
+      "title": "Only an application link",
+      "free_hours": 20,
+      "text": "Hiring: UI Designer Intern for Coral Harmonium\nPaid, remote, part-time\nApply on https://www.linkedin.com/jobs/madeUpJob219",
+      "expected": {
+        "cost": "not_stated",
+        "company": "not_enough",
+        "pay": "not_stated",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 220,
+      "title": "Pay per article",
+      "free_hours": 20,
+      "text": "Company: Khaki Tambourine Press\nRole: Freelance Writing Intern\nWe pay Rs 150 per article.\nAbout 10 hours a week, remote, 3 months\nWebsite: khakitambourine.example\nEmail: desk@khakitambourine.example\nThere is no cost to join.",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "not_fixed",
+        "time": "fits"
+      }
+    }
+  ]
+}
