@@ -1,0 +1,252 @@
+{
+  "notice": "Every listing here is made up for testing. The company names are invented and the websites use the reserved .example ending, so they cannot belong to anyone. Any likeness to a real company is an accident.",
+  "about": "A second set, written and labelled after the fixed patterns were finished. The first run on it is recorded in docs/PROGRESS.md.",
+  "how_to_read_expected": {
+    "cost": "fee_found | possible_fee | says_no_fee | not_stated",
+    "company": "conflict | free_email_only | name_differs | match | not_enough | not_stated",
+    "pay": "amount | not_fixed | unpaid | conflict | not_stated",
+    "time": "fits | may_not_fit | does_not_fit | hours_given | not_enough | not_stated"
+  },
+  "listings": [
+    {
+      "id": 101,
+      "title": "Chat message with emojis",
+      "free_hours": 20,
+      "text": "🚀 INTERNSHIP ALERT 🚀\nCompany - Mossy Kettle Tech\nRole - web dev intern\nStipend - 5k to 10k\nDuration - 45 days\nRegistration : ₹199/- only\nLimited seats, register fast 👉 https://bit.ly/madeUpLink101",
+      "expected": {
+        "cost": "fee_found",
+        "company": "not_enough",
+        "pay": "amount",
+        "time": "not_stated"
+      }
+    },
+    {
+      "id": 102,
+      "title": "Hours every day of the week",
+      "free_hours": 30,
+      "text": "Job title: Operations Intern\nOrganisation name: Tin Orchard Logistics\nYou should be available 3-4 hrs daily on weekdays.\nStipend: ₹6000 p.m.\nApply through tinorchard.example/apply\nNo charges for applying.",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 103,
+      "title": "Caution money",
+      "free_hours": 20,
+      "text": "Velcro Sunrise Infotech has openings for Java interns.\nSelected interns deposit caution money of Rs.2000/- which is given back at the end.\nMonthly stipend Rs.8000/-\nMon-Fri, 4 hours a day\nmail: hr@velcrosunrise.example\nweb: velcrosunrise.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 104,
+      "title": "Honest startup post",
+      "free_hours": 20,
+      "text": "We're Fig & Lantern, a two person startup building tools for tailors. Need one intern to help with our Android app. Around 15 hrs a week, from anywhere. We can pay 7000 a month. Three months to start with. You won't be asked to pay for anything. Write to us: hello@figandlantern.example or see figandlantern.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 105,
+      "title": "Fee called a contribution",
+      "free_hours": 10,
+      "text": "Rural Development Summer Internship by Clay Lighthouse Trust\nParticipants make a contribution of Rs 1,200 towards stay and food.\nNo stipend will be given.\n6 weeks at our Anantapur campus\nWebsite: claylighthouse.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "unpaid",
+        "time": "not_stated"
+      }
+    },
+    {
+      "id": 106,
+      "title": "Lowercase text",
+      "free_hours": 15,
+      "text": "hiring content interns for hollow pinecone media. stipend 3000 per month. work 2 hours daily, 6 days a week, wfh. duration 2 months. no registration fees. send samples to samples@hollowpinecone.example, website hollowpinecone.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 107,
+      "title": "Fee is refunded after finishing",
+      "free_hours": 20,
+      "text": "Company: Zinc Papaya Learning\nProgram: AI/ML internship + training\nProgram price is 2,499 INR. Full refund on successful completion.\nStipend: up to 12k for top 5 performers\n8-10 hours per week\n8 weeks online\nWebsite: https://zincpapaya.example\nEmail: support@zincpapaya.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "not_fixed",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 108,
+      "title": "Company covers the certificate fee",
+      "free_hours": 25,
+      "text": "Company: Beige Falcon Cloud\nRole: Cloud Support Intern\nWe reimburse your certification exam fee after three months.\nStipend: Rs 13,000 per month\nWorking hours: 24 per week\nHybrid, Coimbatore. 6 months.\nWebsite: beigefalcon.example\nEmail: hr@beigefalcon.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 109,
+      "title": "Office role with fixed timings",
+      "free_hours": 15,
+      "text": "Position: Accounts Intern\nEmployer: Rusty Nectar Exports Pvt Ltd\nWorking days: Monday to Saturday, 9:30 AM - 6:30 PM\nStipend: 7,000/- per month + lunch\nWork location: Vizag\nContact: rustynectar.madeup.example@rediffmail.com",
+      "expected": {
+        "cost": "not_stated",
+        "company": "free_email_only",
+        "pay": "amount",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 110,
+      "title": "Money asked as a gift card",
+      "free_hours": 20,
+      "text": "Dear student, your resume is selected by Echo Marmalade Global. Before the interview, buy the assessment pass for Rs 450 from the link below. After clearing it you will get a stipend of Rs 18,000 per month. https://echomarmalade.example/pass",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "amount",
+        "time": "not_stated"
+      }
+    },
+    {
+      "id": 111,
+      "title": "Everything in one line",
+      "free_hours": 20,
+      "text": "Marble Otter Studio | Motion design intern | 10 hrs/wk | remote | Rs 4500/month | 2 months | jobs@marbleotter.example | marbleotter.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 112,
+      "title": "Part-time with a daily limit",
+      "free_hours": 12,
+      "text": "Company: Cobalt Dumpling\nPart time internship, maximum 2 hours per day, 5 days per week\nStipend: INR 4000 monthly\nFully online for 3 months\nThere is no joining fee and no security deposit.\nWebsite: www.cobaltdumpling.example\nHR: hr@cobaltdumpling.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 113,
+      "title": "Stipend after a condition",
+      "free_hours": 20,
+      "text": "Company: Lilac Bulldozer Ventures\nRole: Growth Intern\nThe first month is a trial without pay. From month two you get Rs 5,000 per month.\n20 hours each week, remote\n4 months\nWebsite: lilacbulldozer.example\nEmail: team@lilacbulldozer.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "conflict",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 114,
+      "title": "Two email addresses",
+      "free_hours": 20,
+      "text": "Company: Opal Wheelbarrow\nRole: SEO Intern\nStipend: Rs 3,000 / month\n12 hours a week, work from home, 2 months\nWebsite: opalwheelbarrow.example\nEmail: hr@opalwheelbarrow.example\nFor quick reply write to opalwheelbarrow.madeup.example@gmail.com",
+      "expected": {
+        "cost": "not_stated",
+        "company": "conflict",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 115,
+      "title": "Fintech role that mentions deposits",
+      "free_hours": 20,
+      "text": "Company: Pewter Mango Finance\nYou will write tests for our fixed deposit and loan processing screens.\nStipend: Rs 16,000 per month\n20 hours a week, on-site, Hyderabad, 6 months\nWebsite: pewtermango.example\nEmail: careers@pewtermango.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 116,
+      "title": "Offer letter released after payment",
+      "free_hours": 20,
+      "text": "Greetings from Sandal Comet Academy!!\nYour offer letter is ready. Kindly complete the payment of ₹849 to release it.\nInternship: Cyber Security, 1 month, online\nStipend: based on performance\nReply to sandalcomet.madeup.example@gmail.com",
+      "expected": {
+        "cost": "fee_found",
+        "company": "free_email_only",
+        "pay": "not_stated",
+        "time": "not_stated"
+      }
+    },
+    {
+      "id": 117,
+      "title": "Hours in words",
+      "free_hours": 20,
+      "text": "Company: Turquoise Ledger\nRole: Research Intern\nExpect to spend about ten hours a week with us.\nStipend: Rs 5,000 per month\nRemote, 3 months\nWebsite: turquoiseledger.example\nEmail: hello@turquoiseledger.example",
+      "expected": {
+        "cost": "not_stated",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 118,
+      "title": "Free workshop, paid internship",
+      "free_hours": 20,
+      "text": "Company: Khaki Penguin Works\nInterns also get a free workshop worth Rs 3,000.\nStipend: Rs 6,000 per month\nNo application or processing fee\n14 hours a week, remote, 2 months\nWebsite: khakipenguin.example\nEmail: join@khakipenguin.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    },
+    {
+      "id": 119,
+      "title": "Subscription needed to take part",
+      "free_hours": 15,
+      "text": "Company: Denim Volcano EdTech\nRole: Student Partner Intern\nInterns must hold an active Pro subscription (Rs 149 per month).\nIncentives on every signup\nFlexible hours, online\nWebsite: denimvolcano.example\nEmail: partners@denimvolcano.example",
+      "expected": {
+        "cost": "fee_found",
+        "company": "match",
+        "pay": "not_stated",
+        "time": "not_enough"
+      }
+    },
+    {
+      "id": 120,
+      "title": "Government style notice",
+      "free_hours": 40,
+      "text": "NOTICE: Applications are invited for the Winter Internship Scheme of the Walnut Heron Research Centre.\nInterns shall attend the centre for 35 hours in a week for a period of eight weeks.\nA consolidated stipend of Rs. 10,000/- per month is admissible.\nNo application fee is payable.\nDetails: www.walnutheron.example\nEmail: internship@walnutheron.example",
+      "expected": {
+        "cost": "says_no_fee",
+        "company": "match",
+        "pay": "amount",
+        "time": "fits"
+      }
+    }
+  ]
+}
