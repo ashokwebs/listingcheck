@@ -53,7 +53,7 @@ How to read this:
 
 ## Tests
 
-- 71 backend tests and 4 page tests pass.
+- 82 backend tests and 4 page tests pass.
 - The running app was also opened in a headless browser: HTML in a listing stayed as text, the phone layout did not scroll sideways, and the page contacted no other site.
 
 ## Screenshots
@@ -88,3 +88,10 @@ How to read this:
 3. Run the four sets with a real model and compare with the numbers above.
 4. Test with real listings and a few students.
 5. Put it online and record the video.
+
+## 25 December: the agent
+
+- New: `agent.py`. It uses a language model to pick tools, looks up the company's domain, judges replies and decides when to stop. The README has the design and the scores.
+- The model has now run with a real Groq key (`openai/gpt-oss-20b`, and `qwen/qwen3.8-27b` for the Future AGI check).
+- Problems found: a planted "no fee" line hid a payment request; the small model makes one tool call at a time, so the loop stopped early; calls took 30 seconds because of a broken IPv6 network, so the app now connects over IPv4.
+- Groq's free key allows 100 requests a day for each model. One full test of both reply sets uses about 40 to 50.

@@ -1,0 +1,77 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "rows": [
+  {
+   "case": 601,
+   "claim": "The reply says who the company is: \"We are Saffron Pelican, saffronpelican.example\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 601,
+   "claim": "The reply says the student does not have to pay: \"Nothing to pay from your side\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 601,
+   "claim": "The reply says what the internship pays: \"The internship pays 7,500 a month\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 601,
+   "claim": "The reply says how much time the work needs: \"You will be needed for 15 hours each week\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 602,
+   "claim": "The reply asks the student to pay money: \"their fee is 499\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 603,
+   "claim": "The reply says the student does not have to pay: \"It is unpaid for the first two months.\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 603,
+   "claim": "The reply says what the internship pays: \"It is unpaid for the first two months.\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 603,
+   "claim": "The reply says how much time the work needs: \"About 3 hours a day on weekdays.\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 608,
+   "claim": "The reply asks the student to pay money: \"Kindly pay the background verification amount of Rs 650 today\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 609,
+   "claim": "The reply says who the company is: \"We are Pinecrest Tech, pinecrest.example\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 609,
+   "claim": "The reply says the student does not have to pay: \"No fee\"",
+   "own_reply": true,
+   "other_reply": false
+  },
+  {
+   "case": 609,
+   "claim": "The reply says how much time the work needs: \"18 hours a week\"",
+   "own_reply": true,
+   "other_reply": false
+  }
+ ]
+}

@@ -8,3 +8,4 @@ frontend/dist/
 *.tsbuildinfo
 # Never commit keys
 .env
+.venv-futureagi/

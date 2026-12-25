@@ -16,12 +16,22 @@ export type Answer = {
   evidence: Evidence[];
 };
 
-export type CheckResult = {
+export type Step = { tool: string; detail: string; accepted: boolean };
+export type ReplyNote = { round: number; question: string; verdict: string; quote: string };
+
+/** Everything the agent remembers. The page keeps it and sends it back with each reply. */
+export type Case = {
   listing: string;
   answers: Answer[];
-  enough_information: boolean;
-  dropped_quotes: number;
-  model_note: string;
+  domain_note: string;
+  replies: string[];
+  notes: ReplyNote[];
+  open_questions: Record<string, string>;
+  message: string;
+  status: "waiting_for_student" | "stop" | "done";
+  summary: string;
+  steps: Step[];
+  model_used: boolean;
 };
 
 export type Example = { id: number; title: string; text: string; free_hours: number | null };
@@ -45,12 +55,11 @@ async function call<T>(path: string, options?: RequestInit): Promise<T> {
 export const getStatus = () => call<Status>("/api/status");
 export const getExamples = () => call<Example[]>("/api/examples");
 
-export const checkListing = (text: string, freeHours: number | null) =>
-  call<CheckResult>("/api/check", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, free_hours: freeHours }),
-  });
+const post = <T>(path: string, body: object) =>
+  call<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+export const openCase = (text: string, freeHours: number | null) => post<Case>("/api/case", { text, free_hours: freeHours });
+export const sendReply = (current: Case, reply: string) => post<Case>("/api/case/reply", { case: current, reply });
 
 export const readScreenshot = (file: File) =>
   call<{ text: string }>("/api/screenshot", {

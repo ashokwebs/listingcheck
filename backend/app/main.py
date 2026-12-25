@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import model_reader
+from .agent import MAX_ROUNDS, Case, add_reply, start_case
 from .checker import check_listing
 from .models import CheckResult
 
@@ -64,6 +65,31 @@ def check(request: CheckRequest) -> CheckResult:
     if not request.text.strip():
         raise HTTPException(422, "Paste the text of a listing first.")
     return check_listing(request.text, request.free_hours)
+
+
+class ReplyRequest(BaseModel):
+    case: Case
+    reply: str = Field(max_length=MAX_CHARACTERS)
+
+
+@app.post("/api/case")
+def open_case(request: CheckRequest) -> Case:
+    if not request.text.strip():
+        raise HTTPException(422, "Paste the text of a listing first.")
+    return start_case(request.text, request.free_hours)
+
+
+@app.post("/api/case/reply")
+def reply_to_case(request: ReplyRequest) -> Case:
+    """The page keeps the case and sends it back, so nothing is stored on the server."""
+    if not request.reply.strip():
+        raise HTTPException(422, "Paste the company's reply first.")
+    if request.case.status != "waiting_for_student" or len(request.case.replies) >= MAX_ROUNDS:
+        raise HTTPException(409, "This case is closed. Start again with the listing.")
+    if len(request.case.listing) > MAX_CHARACTERS:
+        raise HTTPException(422, "That listing is too long.")
+    request.case.steps = []
+    return add_reply(request.case, request.reply)
 
 
 @app.post("/api/screenshot")

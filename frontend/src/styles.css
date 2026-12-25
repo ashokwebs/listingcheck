@@ -114,3 +114,16 @@ footer p { max-width: 70ch; }
   .form, .listing { padding: 18px; }
   .controls button { width: 100%; }
 }
+
+/* The case: what to do next, the message and the reply */
+.case { background: var(--paper); padding: 24px; border-radius: 4px; border-left: 8px solid var(--yellow); margin-bottom: 24px; }
+.case.stop { border-left-color: #c8392b; }
+.case.done { border-left-color: #2f8f63; }
+.case .summary { font-size: 1.1875rem; font-weight: 700; margin-bottom: 8px; }
+.verdicts { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.exchange { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin: 16px 0; }
+.exchange textarea { min-height: 190px; margin-bottom: 10px; }
+.case details { margin-top: 12px; }
+.case summary { cursor: pointer; }
+.case details ol { padding-left: 24px; margin-top: 8px; overflow-wrap: anywhere; }
+.case .refused { color: #8d2418; }

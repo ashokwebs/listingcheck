@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Answer } from "./api";
 import { levelOfLine } from "./marks";
 
@@ -33,18 +32,6 @@ function AnswerItem({ answer }: { answer: Answer }) {
 }
 
 export default function AnswerList({ answers }: { answers: Answer[] }) {
-  const [copied, setCopied] = useState("");
-  const questions = answers.flatMap((answer) => (answer.ask_company ? [answer.ask_company] : []));
-
-  async function copyQuestions() {
-    try {
-      await navigator.clipboard.writeText(questions.join("\n"));
-      setCopied("Questions copied");
-    } catch {
-      setCopied("Copying is blocked here. Select the text instead.");
-    }
-  }
-
   return (
     <section aria-labelledby="answers-heading">
       <h2 id="answers-heading">Four answers</h2>
@@ -53,18 +40,6 @@ export default function AnswerList({ answers }: { answers: Answer[] }) {
           <AnswerItem key={answer.question} answer={answer} />
         ))}
       </ul>
-      {questions.length > 0 && (
-        <div className="questions">
-          <h2>Questions to send to the company</h2>
-          <ul>
-            {questions.map((question) => (
-              <li key={question}>{question}</li>
-            ))}
-          </ul>
-          <button type="button" onClick={copyQuestions}>Copy questions</button>
-          <span role="status">{copied}</span>
-        </div>
-      )}
     </section>
   );
 }
