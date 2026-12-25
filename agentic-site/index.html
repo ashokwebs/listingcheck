@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>ListingCheck: check an internship, then check the reply</title>
+    <meta name="description" content="Paste an internship listing. See what it leaves out, send the questions, then check whether the company really answered.">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="page">
+        <p class="name">ListingCheck</p>
+        <h1>Did they answer your question?</h1>
+        <p>Paste an internship listing. See what it leaves out, and send the questions. Then paste the reply, and find out what was answered, what was avoided, and whether it asks you to pay.</p>
+      </div>
+    </header>
+
+    <main class="page">
+      <form id="listing-form" class="form">
+        <label for="listing">Internship listing</label>
+        <textarea id="listing" maxlength="8000" required placeholder="Paste the full text here, including the contact details"></textarea>
+        <div class="controls">
+          <div>
+            <label for="hours">Hours you have free each week</label>
+            <input id="hours" type="number" min="0" max="168" step="1">
+          </div>
+          <button type="submit">Check this listing</button>
+        </div>
+        <p id="listing-error" class="problem" role="alert"></p>
+        <div id="examples" class="examples"><p>Try a made-up example:</p></div>
+        <p class="note">The check runs in this page. Your text leaves it only if you use the assistant or look up a web domain.</p>
+      </form>
+
+      <p class="undo"><button id="undo" type="button" class="plain" hidden>Undo the last change</button> <span id="undo-status" role="status"></span></p>
+
+      <div id="result" class="outcome" hidden>
+        <section id="case" class="case" aria-labelledby="case-heading">
+          <h2 id="case-heading" tabindex="-1">What to do next</h2>
+          <p id="summary" class="summary" role="status"></p>
+          <p id="domain-note"></p>
+          <button id="look-up" type="button" class="plain"></button>
+          <ol id="replies" class="replies"></ol>
+          <p id="ask-listing"><button type="button" class="plain" data-ask="Read the listing on the page. Add facts that the rules missed, look up the company's web domain if it has one, and tell me what is still open." hidden>Ask the assistant to read the listing too</button></p>
+          <p id="ask-reply"><button type="button" class="plain" data-ask="Ask reply_judge to judge the latest reply on the page, then tell me what it found." hidden>Ask the assistant to judge this reply</button></p>
+          <div id="exchange" class="exchange">
+            <div>
+              <label for="message">Message to the company</label>
+              <textarea id="message"></textarea>
+              <button id="copy" type="button">Copy message</button> <span id="copy-status" role="status"></span>
+            </div>
+            <form id="reply-form">
+              <label for="reply">Their reply</label>
+              <textarea id="reply" maxlength="8000" required placeholder="Paste what the company wrote back"></textarea>
+              <button type="submit">Check this reply</button>
+              <p id="reply-error" class="problem" role="alert"></p>
+              <div class="examples"><p id="reply-examples-label">Try a made-up reply:</p><span id="reply-examples" class="examples"></span></div>
+            </form>
+          </div>
+        </section>
+
+        <div class="columns">
+          <section aria-labelledby="answers-heading">
+            <h2 id="answers-heading">What the listing says</h2>
+            <ul id="answers" class="answers"></ul>
+          </section>
+          <section class="listing" aria-labelledby="listing-heading">
+            <h2 id="listing-heading">Where it says so</h2>
+            <p id="marked-listing" class="listing-text"></p>
+            <p class="legend"><mark class="warn">Asks for money</mark> <mark class="ask">Ask about it</mark> <mark class="clear">Clear</mark></p>
+          </section>
+        </div>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the assistant</h2>
+        <p>It catches wording that the fixed rules miss, such as "just recharge the wallet with 500". It must quote the exact words, and it can never remove a warning.</p>
+        <p class="note">Your messages, the listing and the replies go to the AI provider you choose below, on your own key. Take out names and phone numbers first.</p>
+        <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load. The check above still works.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page">
+      <p>ListingCheck compares words. It does not check that a company is real, and it never says that a listing is safe. All examples here are made up. <a href="https://github.com/ashokwebs/listingcheck">Source code and test results</a></p>
+    </footer>
+  </body>
+</html>

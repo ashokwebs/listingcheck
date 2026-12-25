@@ -8,6 +8,8 @@ ListingCheck is a student project by Ashok Raj Pasala. It is an early prototype 
 
 ![A listing with a fee, its four answers and the marked lines](docs/screenshots/02-fee-found.png)
 
+**Try it in your browser:** https://ashokwebs.github.io/listingcheck/ . That is the static version, with no server: see [agentic-site](agentic-site/README.md). The rest of this page is about the Python and React app.
+
 ## What it does
 
 It answers four questions from the text of the listing:
