@@ -181,6 +181,20 @@ The fixed patterns recognise common wording and miss a lot of other wording. The
 
 This is a small set of made-up listings, so it says little about real ones. The other runs are in [docs/PROGRESS.md](docs/PROGRESS.md).
 
+## Built with other people's work
+
+| Part | Used for |
+| --- | --- |
+| FastAPI, Pydantic, httpx, Uvicorn | Web API and network calls |
+| React, Vite, TypeScript | The page |
+| Mukta font | Text on the page |
+| `openai/gpt-oss-20b` and `qwen/qwen3.8-27b`, run by Groq | The language model |
+| rdap.org | Public domain registration dates |
+| `ai-evaluation`, `fi-instrumentation-otel` (Future AGI) | Evals and tracing |
+| Playwright, ffmpeg | Recording the demo |
+
+The rest of the code, the prompts and the test data were written for this project in December 2026.
+
 ## Not done yet
 
 - Trying screenshot reading and Gemini with a real key
