@@ -1,6 +1,9 @@
 """Run the agent on made-up company replies and compare with the labels.
 
-    python evaluate_replies.py          needs the model settings from the README
+    python evaluate_replies.py                       the first set, 20 replies
+    python evaluate_replies.py replies_second.json   the second set, 12 replies
+
+It needs the model settings from the README.
 """
 
 import json
@@ -11,7 +14,7 @@ from pathlib import Path
 from app import model_reader
 from app.agent import add_reply, start_case
 
-FILE = Path(__file__).parent / "test_listings" / "replies.json"
+FOLDER = Path(__file__).parent / "test_listings"
 
 
 def evaluate(conversations: list[dict]) -> dict:
@@ -51,7 +54,8 @@ def evaluate(conversations: list[dict]) -> dict:
 if __name__ == "__main__":
     if not model_reader.is_enabled():
         sys.exit("Set the three LISTINGCHECK_ variables first. The README shows how.")
-    conversations = json.loads(FILE.read_text(encoding="utf-8"))["conversations"]
+    file_name = sys.argv[1] if len(sys.argv) > 1 else "replies.json"
+    conversations = json.loads((FOLDER / file_name).read_text(encoding="utf-8"))["conversations"]
     start = time.time()
     s = evaluate(conversations)
     print(f"Made-up replies: {len(conversations)}, {time.time() - start:.0f} seconds")

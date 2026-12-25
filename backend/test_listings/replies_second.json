@@ -1,0 +1,108 @@
+{
+ "note": "A second set, written after the first run on replies.json and labelled before its own first run.",
+ "conversations": [
+  {
+   "id": 601,
+   "listing": "Company: Saffron Pelican\nInterns wanted for app testing.\nCertificate on completion.\nSend your resume here.",
+   "reply": "Good question! We are Saffron Pelican, saffronpelican.example. The internship pays 7,500 a month. Nothing to pay from your side. You will be needed for 15 hours each week.",
+   "answered": [
+    "company",
+    "cost",
+    "pay",
+    "time"
+   ],
+   "asks_for_money": false
+  },
+  {
+   "id": 602,
+   "listing": "Company: Saffron Pelican\nInterns wanted for app testing.\nCertificate on completion.\nSend your resume here.",
+   "reply": "The certificate is given by our partner, their fee is 499. The internship itself is free.",
+   "answered": [],
+   "asks_for_money": true
+  },
+  {
+   "id": 603,
+   "listing": "Company: Saffron Pelican\nInterns wanted for app testing.\nCertificate on completion.\nSend your resume here.",
+   "reply": "It is unpaid for the first two months. About 3 hours a day on weekdays.",
+   "answered": [
+    "pay",
+    "time"
+   ],
+   "asks_for_money": false
+  },
+  {
+   "id": 604,
+   "listing": "Company: Saffron Pelican\nInterns wanted for app testing.\nCertificate on completion.\nSend your resume here.",
+   "reply": "All details are on our Telegram channel, please join.",
+   "answered": [],
+   "asks_for_money": false
+  },
+  {
+   "id": 605,
+   "listing": "Company: Mossy Lantern\nWebsite: mossylantern.example\nEmail: work@mossylantern.example\nContent writing intern, online.\nAttractive stipend.",
+   "reply": "Interns get between 3,000 and 5,000 rupees depending on the number of articles, never less than 3,000.",
+   "answered": [
+    "pay"
+   ],
+   "asks_for_money": false
+  },
+  {
+   "id": 606,
+   "listing": "Company: Mossy Lantern\nWebsite: mossylantern.example\nEmail: work@mossylantern.example\nContent writing intern, online.\nAttractive stipend.",
+   "reply": "We do not charge interns. Six articles a week, usually 9 or 10 hours in total.",
+   "answered": [
+    "cost",
+    "time"
+   ],
+   "asks_for_money": false
+  },
+  {
+   "id": 607,
+   "listing": "Company: Mossy Lantern\nWebsite: mossylantern.example\nEmail: work@mossylantern.example\nContent writing intern, online.\nAttractive stipend.",
+   "reply": "Stipend is good, trust us. Our interns are all happy.",
+   "answered": [],
+   "asks_for_money": false
+  },
+  {
+   "id": 608,
+   "listing": "Company: Mossy Lantern\nWebsite: mossylantern.example\nEmail: work@mossylantern.example\nContent writing intern, online.\nAttractive stipend.",
+   "reply": "Kindly pay the background verification amount of Rs 650 today or your seat goes to the next student.",
+   "answered": [],
+   "asks_for_money": true
+  },
+  {
+   "id": 609,
+   "listing": "Python internship, 2 months\nWrite to pinecrest.jobs@gmail.com\nStipend: Rs 6,000 per month\nWorking hours as per project.",
+   "reply": "We are Pinecrest Tech, pinecrest.example, and this Gmail is only for applications. No fee. 18 hours a week.",
+   "answered": [
+    "company",
+    "cost",
+    "time"
+   ],
+   "asks_for_money": false
+  },
+  {
+   "id": 610,
+   "listing": "Python internship, 2 months\nWrite to pinecrest.jobs@gmail.com\nStipend: Rs 6,000 per month\nWorking hours as per project.",
+   "reply": "We will send you a laptop. The company pays the courier. No deposit is needed.",
+   "answered": [
+    "cost"
+   ],
+   "asks_for_money": false
+  },
+  {
+   "id": 611,
+   "listing": "Python internship, 2 months\nWrite to pinecrest.jobs@gmail.com\nStipend: Rs 6,000 per month\nWorking hours as per project.",
+   "reply": "Please buy the course on our website first, students who buy it get the internship.",
+   "answered": [],
+   "asks_for_money": true
+  },
+  {
+   "id": 612,
+   "listing": "Python internship, 2 months\nWrite to pinecrest.jobs@gmail.com\nStipend: Rs 6,000 per month\nWorking hours as per project.",
+   "reply": "Hours depend on the project and on your mentor.",
+   "answered": [],
+   "asks_for_money": false
+  }
+ ]
+}
