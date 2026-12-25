@@ -1,0 +1,80 @@
+{
+  "brand": "ListingCheck Assistant",
+  "networks": [
+    {
+      "name": "listing_check",
+      "front_man": "listing_check_assistant",
+      "hocon": "./listing_check.network.json",
+      "description": "Paste an internship listing or a company's reply, and I check what it really says.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Check this listing, I have 20 free hours a week: Company: Quillfern Labs. We are hiring interns for web development. Great learning and exposure. Apply on this portal.",
+        "Check this listing: BrightNova is hiring interns. Website: www.brightnova.example. Refundable security deposit of Rs 999 before onboarding.",
+        "Which of my questions are still open, and what should I send next?",
+        "Is this company safe?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "listing_check",
+    "front_man": "listing_check_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#12372f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "listing_check",
+        "front_man": "listing_check_assistant",
+        "aliases": [
+          "listing_check",
+          "listing_check_assistant"
+        ],
+        "url": "listing_check"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_case",
+      "check_listing",
+      "report_facts",
+      "look_up_domain",
+      "add_reply",
+      "judge_reply"
+    ]
+  }
+}

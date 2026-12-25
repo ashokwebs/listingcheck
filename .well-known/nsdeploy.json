@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "listing_check",
+      "front_man": "listing_check_assistant",
+      "aliases": [
+        "listing_check",
+        "listing_check_assistant"
+      ],
+      "url": "listing_check"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
